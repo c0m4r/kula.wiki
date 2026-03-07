@@ -1,5 +1,3 @@
-### Running behind reverse proxy (nginx)
-
 ```nginx
 server {
     listen 80 ;
