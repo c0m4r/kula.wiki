@@ -1,3 +1,5 @@
+## nginx
+
 ```nginx
 server {
     listen 80 ;
@@ -15,4 +17,14 @@ server {
         proxy_set_header X-Forwarded-Proto $scheme;
     }
 }
+```
+
+## kula
+
+```
+# Web UI settings
+web:
+  (...)
+  # Trust X-Forwarded-Proto headers from reverse proxies for the Secure cookie flag
+  trust_proxy: true
 ```
