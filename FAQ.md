@@ -36,6 +36,8 @@ Is there any software that's 100% secure? No. But I do everything in my power to
 
 Kula is designed not to make any connections to the Internet, you can lock it behind a firewall or even use it offline. I don't collect any telemetry because first of all, I don't need it, and I'm not interested in your data because I really respect other people's privacy. It's none of my business. Even if update checking is introduced, it will be an opt-in feature, disabled by default.
 
+Since I don't collect information about installations, I don't know how many people actually use Kula. Therefore, if you are reading this and you are an active Kula user, start a new discussion and let me know about it. It's nice to know that what I created is useful to others.
+
 ## Why AGPL license?
 
 I don't want what I devoted so much time to become a closed-source money-making machine, which is what led to the creation of this project in the first place. I have no problem with you forking it and making money from it if you feel it's necessary, but leave the code open.
