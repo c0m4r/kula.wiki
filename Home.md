@@ -1,5 +1,8 @@
 Available articles:
 
+- [Installation](https://github.com/c0m4r/kula?tab=readme-ov-file#-installation)
+- [Usage](https://github.com/c0m4r/kula?tab=readme-ov-file#-usage)
+- [Configuration](https://github.com/c0m4r/kula/blob/main/config.example.yaml)
 - [Project Structure](https://github.com/c0m4r/kula/wiki/Project-Structure)
 - [Running behind reverse proxy (nginx)](https://github.com/c0m4r/kula/wiki/Running-behind-reverse-proxy-(nginx))
 - [Security](https://github.com/c0m4r/kula/wiki/Security)
