@@ -21,6 +21,7 @@ rc-service kula start
 ```bash
 sudo pacman -S --needed qemu-system-x86 qemu-desktop
 wget https://dl-cdn.alpinelinux.org/alpine/v3.23/releases/x86_64/alpine-standard-3.23.3-x86_64.iso
+echo "966d6bf4d4c79958d43abde84a3e5bbeb4f8c757c164a49d3ec8432be6d36f16 alpine-standard-3.23.3-x86_64.iso" | sha256sum -c || rm -f alpine-standard-3.23.3-x86_64.iso
 qemu-system-x86_64 \
     -cdrom alpine-standard-3.23.3-x86_64.iso \
     -m 512 -boot d --enable-kvm \
