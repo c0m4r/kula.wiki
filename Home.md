@@ -12,3 +12,4 @@ Available articles:
 Custom installation methods:
 
 - [Alpine Linux](https://github.com/c0m4r/kula/wiki/Alpine-Linux)
+- [Void Linux](https://github.com/c0m4r/kula/wiki/Void-Linux)
