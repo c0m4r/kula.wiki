@@ -1,3 +1,5 @@
+## Installation
+
 ```bash
 cd /opt
 wget https://github.com/c0m4r/kula/releases/download/0.7.5/kula-0.7.5-amd64.tar.gz
@@ -13,12 +15,14 @@ rc-update add kula
 rc-service kula start
 ```
 
-ISO/qemu
+## ISO @ qemu env prequiresities
 
 ```bash
 pacman -S qemu-system-x86 qemu-desktop
 qemu-system-x86_64 -cdrom alpine-standard-3.23.3-x86_64.iso -m 512 -boot d --enable-kvm -netdev user,id=net0 -device virtio-net-pci,netdev=net0
 ```
+
+### Inside ISO
 
 ```bash
 echo "http://dl-cdn.alpinelinux.org/alpine/v3.23/main" >> /etc/apk/repositories
