@@ -4,6 +4,7 @@
 cd /opt
 wget https://github.com/c0m4r/kula/releases/download/0.7.5/kula-0.7.5-amd64.tar.gz
 tar -xvf kula-0.7.5-amd64.tar.gz
+cd kula
 adduser -DS kula
 addgroup kula
 cp kula /usr/bin/
