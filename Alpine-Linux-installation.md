@@ -12,3 +12,19 @@ cp init/openrc/kula /etc/init.d/
 rc-update add kula
 rc-service kula start
 ```
+
+ISO/qemu
+
+```bash
+pacman -S qemu-system-x86 qemu-desktop
+qemu-system-x86_64 -cdrom alpine-standard-3.23.3-x86_64.iso -m 512 -boot d --enable-kvm -netdev user,id=net0 -device virtio-net-pci,netdev=net0
+```
+
+```bash
+echo "http://dl-cdn.alpinelinux.org/alpine/v3.23/main" >> /etc/apk/repositories
+echo "http://dl-cdn.alpinelinux.org/alpine/v3.23/community" >> /etc/apk/repositories
+ip link set eth0 up
+udhcpc
+apk update
+apk add git curl
+```
