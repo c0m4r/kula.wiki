@@ -11,4 +11,4 @@ Available articles:
 
 Custom installation methods:
 
-- [Alpine Linux installation](https://github.com/c0m4r/kula/wiki/Alpine-Linux)
+- [Alpine Linux](https://github.com/c0m4r/kula/wiki/Alpine-Linux)
