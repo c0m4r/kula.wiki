@@ -8,3 +8,7 @@ Available articles:
 - [Security](https://github.com/c0m4r/kula/wiki/Security)
 - [Docker](https://hub.docker.com/r/c0m4r/kula)
 - [FAQ](https://github.com/c0m4r/kula/wiki/FAQ) - Frequently Asked Questions a.k.a Q&A
+
+Custom installation methods:
+
+- [Alpine Linux installation](https://github.com/c0m4r/kula/wiki/Alpine-Linux-installation)
