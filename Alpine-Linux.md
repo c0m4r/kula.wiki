@@ -3,6 +3,7 @@
 ```bash
 cd /opt
 wget https://github.com/c0m4r/kula/releases/download/0.7.5/kula-0.7.5-amd64.tar.gz
+echo "d0ed586b243ccd7abd3c4733fe3ad02e55d74139977110227e90ece100d68ec1 kula-0.7.5-amd64.tar.gz" | sha256sum -c || rm -f kula-0.7.5-amd64.tar.gz
 tar -xvf kula-0.7.5-amd64.tar.gz
 cd kula
 adduser -DS kula
