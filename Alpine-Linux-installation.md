@@ -18,7 +18,7 @@ rc-service kula start
 ## ISO @ qemu env prequiresities
 
 ```bash
-pacman -S qemu-system-x86 qemu-desktop
+sudo pacman -S --needed qemu-system-x86 qemu-desktop
 wget https://dl-cdn.alpinelinux.org/alpine/v3.23/releases/x86_64/alpine-standard-3.23.3-x86_64.iso
 qemu-system-x86_64 \
     -cdrom alpine-standard-3.23.3-x86_64.iso \
