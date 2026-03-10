@@ -19,7 +19,11 @@ rc-service kula start
 
 ```bash
 pacman -S qemu-system-x86 qemu-desktop
-qemu-system-x86_64 -cdrom alpine-standard-3.23.3-x86_64.iso -m 512 -boot d --enable-kvm -netdev user,id=net0 -device virtio-net-pci,netdev=net0
+wget https://dl-cdn.alpinelinux.org/alpine/v3.23/releases/x86_64/alpine-standard-3.23.3-x86_64.iso
+qemu-system-x86_64 \
+    -cdrom alpine-standard-3.23.3-x86_64.iso \
+    -m 512 -boot d --enable-kvm \
+    -netdev user,id=net0 -device virtio-net-pci,netdev=net0
 ```
 
 ### Inside ISO
