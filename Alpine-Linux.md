@@ -2,9 +2,9 @@
 
 ```bash
 cd /opt
-wget https://github.com/c0m4r/kula/releases/download/0.7.5/kula-0.7.5-amd64.tar.gz
-echo "d0ed586b243ccd7abd3c4733fe3ad02e55d74139977110227e90ece100d68ec1 kula-0.7.5-amd64.tar.gz" | sha256sum -c || rm -f kula-0.7.5-amd64.tar.gz
-tar -xvf kula-0.7.5-amd64.tar.gz
+wget https://github.com/c0m4r/kula/releases/download/0.8.1/kula-0.8.1-amd64.tar.gz
+echo "b52c79d584a6ec3e63a6b1b75823927fcc1f1ffea1da162748cc723b3e6c281a kula-0.8.1-amd64.tar.gz" | sha256sum -c || rm -f kula-0.8.1-amd64.tar.gz
+tar -xvf kula-0.8.1-amd64.tar.gz
 cd kula
 adduser -DS kula
 addgroup kula
