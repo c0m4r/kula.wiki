@@ -2,7 +2,7 @@
 
 **Samowystarczalny system monitorowania serwerów Linux®.**
 
-[Strona domowa](https://kula.ovh) | [👀 Demo](https://demo.kula.ovh/) | [🐋 Docker Hub](https://hub.docker.com/r/c0m4r/kula)
+[🌏 Strona domowa](https://kula.ovh) | [👀 Demo](https://demo.kula.ovh/) | [🐋 Docker Hub](https://hub.docker.com/r/c0m4r/kula)
 
 Zero zależności. Bez zewnętrznych baz danych. Wszystko w jednym pliku. Wrzucasz i odpalasz.
 
