@@ -13,3 +13,7 @@ Custom installation methods:
 
 - [Alpine Linux](https://github.com/c0m4r/kula/wiki/Alpine-Linux)
 - [Void Linux](https://github.com/c0m4r/kula/wiki/Void-Linux)
+
+---
+
+🇨🇳 [KULA ‐ 实时Linux服务器监控](https://github.com/c0m4r/kula/wiki/KULA-%E2%80%90-%E5%AE%9E%E6%97%B6Linux%E6%9C%8D%E5%8A%A1%E5%99%A8%E7%9B%91%E6%8E%A7)
