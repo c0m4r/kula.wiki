@@ -2,7 +2,7 @@
 
 **轻量、自包含的 Linux® 服务器监控工具。**
 
-[🌏 网站](https://kula.ovh) | [👀 演示](https://demo.kula.ovh/) | [🐋 Docker Hub](https://hub.docker.com/r/c0m4r/kula)
+[🌏 网站](https://kula.ovh/?lang=zh) | [👀 演示](https://demo.kula.ovh/) | [🐋 Docker Hub](https://hub.docker.com/r/c0m4r/kula)
 
 零依赖。无需外部数据库。单个二进制文件。部署即用。
 
