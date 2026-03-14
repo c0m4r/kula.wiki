@@ -6,6 +6,8 @@
 wget https://dl-cdn.alpinelinux.org/alpine/v3.23/releases/x86_64/alpine-minirootfs-3.23.3-x86_64.tar.gz
 mkdir kula-alpine
 tar -C kula-alpine -xvf alpine-minirootfs-3.23.3-x86_64.tar.gz
+rm alpine-minirootfs-3.23.3-x86_64.tar.gz
+alias rm='echo not yet'
 sudo mount -t proc none kula-alpine/proc
 sudo mount -o bind /dev kula-alpine/dev
 cp /etc/resolv.conf kula-alpine/etc/
@@ -30,6 +32,7 @@ chmod +x kula
 ```bash
 sudo umount -l kula-alpine/proc
 sudo umount -l kula-alpine/dev
+unalias rm
 if [ $(ls -1 kula-alpine/dev | wc -l) -eq 0 ]; then rm -rfv kula-alpine/dev ; fi
 if [ $(ls -1 kula-alpine/proc | wc -l) -eq 0 ]; then rm -rfv kula-alpine/proc ; fi
 sudo rm -rf kula-alpine/{usr,var}
