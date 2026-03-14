@@ -65,6 +65,10 @@ Kulaはすべてが1つのファイルに収まるように設計されていま
 
 Webパネルに加えて、ブラウザを使わずに素早くシステム状態を確認できるインタラクティブなターミナルUI（TUI）も提供しています。
 
+```bash
+sh -c "$(curl -fsSL https://raw.githubusercontent.com/c0m4r/kula/refs/heads/main/addons/install.sh)"
+```
+
 ---
 
 ## ⚙️ 設定
