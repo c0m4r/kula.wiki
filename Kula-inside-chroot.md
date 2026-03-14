@@ -27,7 +27,7 @@ chmod +x kula
 ./kula
 ```
 
-## Remove chroot
+## Remove chroot / Cleanup
 
 ```bash
 sudo umount -l kula-alpine/proc
