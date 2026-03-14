@@ -65,6 +65,10 @@ Kula는 모든 기능을 단일 파일에 담도록 설계되었습니다. 서�
 
 웹 패널 외에도 터미널에서 즉시 시스템 상태를 확인할 수 있는 인터랙티브 터미널 UI(TUI)를 제공합니다.
 
+```bash
+sh -c "$(curl -fsSL https://raw.githubusercontent.com/c0m4r/kula/refs/heads/main/addons/install.sh)"
+```
+
 ---
 
 ## ⚙️ 설정
