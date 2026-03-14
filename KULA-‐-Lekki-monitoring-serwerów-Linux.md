@@ -65,6 +65,10 @@ Kula została zaprojektowana tak, aby wszystko mieć wbudowane w jednym pliku. M
 
 Poza panelem WWW, Kula oferuje także interaktywny interfejs terminalowy (TUI) do szybkiego podglądu stanu systemu bez.
 
+```bash
+sh -c "$(curl -fsSL https://raw.githubusercontent.com/c0m4r/kula/refs/heads/main/addons/install.sh)"
+```
+
 ---
 
 ## ⚙️ Konfiguracja
