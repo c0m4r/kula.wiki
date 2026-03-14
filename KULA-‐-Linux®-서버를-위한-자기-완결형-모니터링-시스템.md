@@ -2,7 +2,7 @@
 
 **Linux® 서버를 위한 자기 완결형 모니터링 시스템**
 
-[[🌏 홈페이지](https://kula.ovh/?lang=pl)](https://kula.ovh/?lang=pl) | [[👀 데모](https://demo.kula.ovh/)](https://demo.kula.ovh/) | [[🐋 Docker Hub](https://hub.docker.com/r/c0m4r/kula)](https://hub.docker.com/r/c0m4r/kula)
+[🌏 홈페이지](https://kula.ovh/?lang=ko) | [👀 데모](https://demo.kula.ovh/) | [🐋 Docker Hub](https://hub.docker.com/r/c0m4r/kula)
 
 의존성 제로. 외부 데이터베이스 불필요. 모든 것이 단일 파일에. 복사하고 바로 실행하세요.
 
@@ -69,7 +69,7 @@ Kula는 모든 기능을 단일 파일에 담도록 설계되었습니다. 서�
 
 ## ⚙️ 설정
 
-모든 설정은 `config.yaml` 파일에서 관리합니다. 설정법은 [[config.example.yaml](https://www.google.com/search?q=config.example.yaml)](https://www.google.com/search?q=config.example.yaml) 파일을 참고하세요.
+모든 설정은 `config.yaml` 파일에서 관리합니다. 설정법은 [config.example.yaml](https://www.google.com/search?q=config.example.yaml) 파일을 참고하세요.
 
 ---
 
@@ -83,4 +83,4 @@ Kula는 진심으로 사용자의 프라이버시를 존중합니다. 오프라�
 
 공짜보다 정직한 가격은 없습니다. Kula는 앞으로도 계속 무료입니다.
 
-[[GNU Affero General Public License v3.0](https://www.google.com/search?q=LICENSE)](https://www.google.com/search?q=LICENSE)
+[GNU Affero General Public License v3.0](https://www.google.com/search?q=LICENSE)
