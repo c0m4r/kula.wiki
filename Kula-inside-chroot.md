@@ -1,0 +1,37 @@
+# Using Alpine Linux mini root filesystem
+
+## Prepare chroot
+
+```bash
+wget https://dl-cdn.alpinelinux.org/alpine/v3.23/releases/x86_64/alpine-minirootfs-3.23.3-x86_64.tar.gz
+mkdir kula-alpine
+tar -C kula-alpine -xvf alpine-minirootfs-3.23.3-x86_64.tar.gz
+sudo mount -t proc none kula-alpine/proc
+sudo mount -o bind /dev kula-alpine/dev
+cp /etc/resolv.conf kula-alpine/etc/
+sudo chroot kula-alpine /bin/sh
+```
+
+## Inside chroot
+
+```bash
+export PATH="/bin:/usr/bin"
+cd /opt
+mkdir kula
+wget https://github.com/c0m4r/kula/releases/download/0.9.0/kula-0.9.0-amd64.tar.gz
+tar -xvf kula-0.9.0-amd64.tar.gz
+cd kula*
+chmod +x kula
+./kula
+```
+
+## Remove chroot
+
+```bash
+sudo umount -l kula-alpine/proc
+sudo umount -l kula-alpine/dev
+if [ $(ls -1 kula-alpine/dev | wc -l) -eq 0 ]; then rm -rfv kula-alpine/dev ; fi
+if [ $(ls -1 kula-alpine/proc | wc -l) -eq 0 ]; then rm -rfv kula-alpine/proc ; fi
+sudo rm -rf kula-alpine/{usr,var}
+if [ $(mount | grep kula-alpine | wc -l) -eq 0 ]; then rm -rf kula-alpine && echo done ; else echo "umount first" ; fi
+```
