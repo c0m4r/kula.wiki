@@ -2,7 +2,7 @@
 
 **Linux® サーバー向けの自己完結型モニタリングシステム**
 
-[[🌏 ホームページ](https://kula.ovh/?lang=pl)](https://kula.ovh/?lang=pl) | [[👀 デモ](https://demo.kula.ovh/)](https://demo.kula.ovh/) | [[🐋 Docker Hub](https://hub.docker.com/r/c0m4r/kula)](https://hub.docker.com/r/c0m4r/kula)
+[🌏 ホームページ](https://kula.ovh/?lang=ja) | [👀 デモ](https://demo.kula.ovh/) | [🐋 Docker Hub](https://hub.docker.com/r/c0m4r/kula)
 
 依存関係ゼロ。外部データベース不要。すべてが1つのバイナリに。配置して実行するだけ。
 
@@ -69,7 +69,7 @@ Webパネルに加えて、ブラウザを使わずに素早くシステム状�
 
 ## ⚙️ 設定
 
-すべての設定は `config.yaml` に記述します。詳細は [[config.example.yaml](https://www.google.com/search?q=config.example.yaml)](https://www.google.com/search?q=config.example.yaml) を参照してください。
+すべての設定は `config.yaml` に記述します。詳細は [config.example.yaml](https://www.google.com/search?q=config.example.yaml) を参照してください。
 
 ---
 
@@ -83,4 +83,4 @@ Kulaはプライバシーを真剣に考えています。オフラインで動�
 
 「無料」こそが適正価格。Kulaはこれからもずっと無料です。
 
-[[GNU Affero General Public License v3.0](https://www.google.com/search?q=LICENSE)](https://www.google.com/search?q=LICENSE)
+[GNU Affero General Public License v3.0](https://www.google.com/search?q=LICENSE)
