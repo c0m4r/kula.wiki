@@ -61,6 +61,10 @@ Kula 旨在通过单个二进制文件提供所有功能。你只需将其上传
 
 除了 Web 界面外，Kula 还提供了一个用于终端监控的交互式 TUI 界面。
 
+```bash
+sh -c "$(curl -fsSL https://raw.githubusercontent.com/c0m4r/kula/refs/heads/main/addons/install.sh)"
+```
+
 ---
 
 ## ⚙️ 配置
