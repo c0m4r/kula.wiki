@@ -11,7 +11,7 @@ It's best to hide the dashboard behind a firewall or VPN. If you want to expose 
 We use [Landlock](https://landlock.io/) for sandboxing to limit potential attack vectors i.e. against supply chain attacks.
 
 ```bash
-2026/03/07 12:02:18 Landlock sandbox enforced (paths: /proc[ro] /sys[ro] /home/kula/config.yaml[ro] /var/lib/kula[rw], net: bind TCP/8080)
+2026/03/07 12:02:18 Landlock sandbox enforced (paths: /proc[ro] /sys[ro] /home/kula/config.yaml[ro] /var/lib/kula[rw], net: bind TCP/27960)
 ```
 
 #### Security headers
