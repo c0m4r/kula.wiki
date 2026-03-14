@@ -21,7 +21,7 @@ server {
     server_name kula.localhost;
 
     location / {
-        proxy_pass http://localhost:8080;
+        proxy_pass http://localhost:27960;
         proxy_http_version 1.1;
         proxy_set_header Upgrade $http_upgrade;
         proxy_set_header Connection "upgrade";
@@ -49,7 +49,7 @@ limit_req_zone $binary_remote_addr zone=kula_req_limit:10m rate=10r/s;
 limit_conn_zone $binary_remote_addr zone=kula_conn_limit:10m;
 
 upstream kula_backend {
-    server 127.0.0.1:8080;
+    server 127.0.0.1:27960;
     keepalive 32;
 }
 
