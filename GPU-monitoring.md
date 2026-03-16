@@ -86,7 +86,15 @@ The script takes two optional arguments: the Kula storage directory and the poll
 Start Kula normally. It will detect the `nvidia.log` file automatically and GPU metrics will appear in the dashboard.
  
 ---
- 
+
+### Running manually
+
+If you've installed Kula from a package manager make sure to run the script as the same user as Kula uses, i.e.
+
+```bash
+sudo -u kula "./scripts/nvidia-exporter.sh"
+``` 
+
 ### Running as a systemd service
  
 For a persistent setup, run the exporter as a systemd service so it starts automatically and restarts on failure.
