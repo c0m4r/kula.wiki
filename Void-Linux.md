@@ -12,7 +12,8 @@ cp config.example.yaml /etc/kula/config.yaml
 cp -r init/runit/kula /etc/sv/
 ln -s /etc/sv/kula /var/service
 sv up kula
-
+sv start kula
+ss -ltup | grep kula
 ```
 
 ## ISO @ qemu env prequiresities
