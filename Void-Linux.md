@@ -34,5 +34,6 @@ bash
 source /etc/skel/.bashrc
 sleep 10
 ip a s | grep glo || dhcpcd
+xbps-install -y -u xbps
 xbps-install -S wget
 ```
