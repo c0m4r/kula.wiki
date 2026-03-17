@@ -34,7 +34,8 @@ qemu-system-x86_64 \
 ```bash
 echo "http://dl-cdn.alpinelinux.org/alpine/v3.23/main" >> /etc/apk/repositories
 echo "http://dl-cdn.alpinelinux.org/alpine/v3.23/community" >> /etc/apk/repositories
-setup-interfaces || ip link set eth0 up
+setup-interfaces
+ip link set eth0 up
 udhcpc
 apk update
 apk add git curl
