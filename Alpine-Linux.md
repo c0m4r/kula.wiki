@@ -38,5 +38,5 @@ setup-interfaces
 ip link set eth0 up
 udhcpc
 apk update
-apk add git curl wget
+apk add git curl wget bash
 ```
