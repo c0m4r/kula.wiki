@@ -14,6 +14,8 @@ We use [Landlock](https://landlock.io/) for sandboxing to limit potential attack
 2026/03/07 12:02:18 Landlock sandbox enforced (paths: /proc[ro] /sys[ro] /home/kula/config.yaml[ro] /var/lib/kula[rw], net: bind TCP/27960)
 ```
 
+To use the full potential of Landlock, ABI v4 is required, which is available in Linux kernel version 6.7+.
+
 #### Security headers
 
 Strict Content-Security-Policy with no external JS sources to prevent XSS attacks.
