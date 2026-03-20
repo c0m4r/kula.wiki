@@ -1,4 +1,4 @@
-Kula since 0.11.0 can expose collected metrics in Prometheus [text exposition format](https://prometheus.io/docs/instrumenting/exposition_formats/) at:
+Since version 0.11.0 Kula can expose collected metrics in Prometheus [text exposition format](https://prometheus.io/docs/instrumenting/exposition_formats/) at:
 
 ```
 http://localhost:27960/metrics
