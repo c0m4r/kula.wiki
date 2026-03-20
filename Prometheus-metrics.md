@@ -8,12 +8,12 @@ The endpoint is **disabled by default**. Enable it in `config.yaml`:
 
 ```yaml
 web:
-  metrics:
+  prometheus_metrics:
     enabled: true
     token: ""
 ```
 
-If you set `web.metrics.token`, scrapers must send a bearer token:
+If you set `web.prometheus_metrics.token`, scrapers must send a bearer token:
 
 ```http
 Authorization: Bearer <token>
