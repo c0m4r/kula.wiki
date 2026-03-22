@@ -22,8 +22,9 @@ export PATH="/bin:/usr/bin"
 cd /opt
 mkdir kula
 wget https://github.com/c0m4r/kula/releases/download/0.11.0/kula-0.11.0-amd64.tar.gz
+echo "049b16022d761f9a67fe5cd0b0aa4e4544589b1fde917999bfdf6f44ce7fff8b kula-0.11.0-amd64.tar.gz" | sha256sum -c || rm -f kula-0.11.0-amd64.tar.gz
 tar -xvf kula-0.11.0-amd64.tar.gz
-cd kula*
+cd kula
 chmod +x kula
 ./kula
 ```
