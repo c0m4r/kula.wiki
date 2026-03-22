@@ -31,9 +31,14 @@ chmod +x kula
 ## Build from source
 
 ```bash
-export PATH="/bin:/usr/bin:/sbin:/usr/sbin:/root/go"
-apk add go
-go install golang.org/dl/go1.26.1@latest
+export PATH="/root/go/bin:/bin:/usr/bin:/sbin:/usr/sbin"
+cd /opt
+apk add bash git go
+git clone https://github.com/c0m4r/kula.git
+cd kula
+GO_VER=$(grep ^go go.mod | awk '{print $2}')
+go install golang.org/dl/go${GO_VER}@latest
+
 ```
 
 ## Remove chroot / Cleanup
