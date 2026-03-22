@@ -48,7 +48,9 @@ ln -s /root/go/bin/go1.26.1 /root/go/bin/go
 ./addons/build.sh
 # check
 go install golang.org/x/vuln/cmd/govulncheck@latest
+cd /root/go
 wget -O- -nv https://golangci-lint.run/install.sh | sh -s v2.11.3
+cd -
 ./addons/check.sh
 
 ```
