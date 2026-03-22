@@ -38,7 +38,14 @@ git clone https://github.com/c0m4r/kula.git
 cd kula
 GO_VER=$(grep ^go go.mod | awk '{print $2}')
 go install golang.org/dl/go${GO_VER}@latest
-
+# build via alias
+alias go='go${GO_VER}'
+go download
+go get -u ./...
+CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -buildvcs=false -o kula ./cmd/kula/
+# or build via symlink
+ln -s /root/go/bin/go1.26.1 /root/go/bin/go
+./addons/build.sh
 ```
 
 ## Remove chroot / Cleanup
