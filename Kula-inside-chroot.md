@@ -21,11 +21,19 @@ sudo chroot kula-alpine /bin/sh
 export PATH="/bin:/usr/bin"
 cd /opt
 mkdir kula
-wget https://github.com/c0m4r/kula/releases/download/0.9.0/kula-0.9.0-amd64.tar.gz
-tar -xvf kula-0.9.0-amd64.tar.gz
+wget https://github.com/c0m4r/kula/releases/download/0.11.0/kula-0.11.0-amd64.tar.gz
+tar -xvf kula-0.11.0-amd64.tar.gz
 cd kula*
 chmod +x kula
 ./kula
+```
+
+## Build from source
+
+```bash
+export PATH="/bin:/usr/bin:/sbin:/usr/sbin:/root/go"
+apk add go
+go install golang.org/dl/go1.26.1@latest
 ```
 
 ## Remove chroot / Cleanup
