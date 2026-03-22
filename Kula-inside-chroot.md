@@ -44,6 +44,5 @@ sudo umount -l kula-alpine/dev
 unalias rm
 if [ $(ls -1 kula-alpine/dev | wc -l) -eq 0 ]; then rm -rfv kula-alpine/dev ; fi
 if [ $(ls -1 kula-alpine/proc | wc -l) -eq 0 ]; then rm -rfv kula-alpine/proc ; fi
-sudo rm -rf kula-alpine/{usr,var}
-if [ $(mount | grep kula-alpine | wc -l) -eq 0 ]; then rm -rf kula-alpine && echo done ; else echo "umount first" ; fi
+if [ $(mount | grep kula-alpine | wc -l) -eq 0 ]; then sudo rm -rf kula-alpine && echo done ; else echo "umount first" ; fi
 ```
