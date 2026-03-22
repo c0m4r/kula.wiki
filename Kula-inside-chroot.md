@@ -4,22 +4,24 @@
 
 ```bash
 kula_cleanup() {
-    sudo umount -l kula-alpine/proc
-    sudo umount -l kula-alpine/dev
-    unalias rm
-    if [ $(ls -1 kula-alpine/dev | wc -l) -eq 0 ]; then rm -rfv kula-alpine/dev ; fi
-    if [ $(ls -1 kula-alpine/proc | wc -l) -eq 0 ]; then rm -rfv kula-alpine/proc ; fi
-    if [ $(mount | grep kula-alpine | wc -l) -eq 0 ]; then sudo rm -rf kula-alpine && echo done ; else echo "umount first" ; fi
+  sudo umount -l kula-alpine/proc
+  sudo umount -l kula-alpine/dev
+  unalias rm
+  if [ $(ls -1 kula-alpine/dev | wc -l) -eq 0 ]; then rm -rfv kula-alpine/dev ; fi
+  if [ $(ls -1 kula-alpine/proc | wc -l) -eq 0 ]; then rm -rfv kula-alpine/proc ; fi
+  if [ $(mount | grep kula-alpine | wc -l) -eq 0 ]; then sudo rm -rf kula-alpine && echo done ; else echo "umount first" ; fi
 }
-if [ -d "kula-alpine/proc" ]; then echo "already exists, do a cleanup first" ; kula_cleanup || exit 1 ; fi
-if [ ! -e alpine-minirootfs-3.23.3-x86_64.tar.gz ]; then wget https://dl-cdn.alpinelinux.org/alpine/v3.23/releases/x86_64/alpine-minirootfs-3.23.3-x86_64.tar.gz ; fi
-mkdir kula-alpine
-tar -C kula-alpine -xvf alpine-minirootfs-3.23.3-x86_64.tar.gz
-alias rm='echo not yet'
-sudo mount -t proc none kula-alpine/proc
-sudo mount -o bind /dev kula-alpine/dev
-cp /etc/resolv.conf kula-alpine/etc/
-sudo chroot kula-alpine /bin/sh
+if [ -d "kula-alpine/dev" ] || [ -d "kula-alpine/proc" ]; then
+  echo "already exists, do a cleanup first" ; kula_cleanup ; fi
+  if [ ! -e alpine-minirootfs-3.23.3-x86_64.tar.gz ]; then wget https://dl-cdn.alpinelinux.org/alpine/v3.23/releases/x86_64/alpine-minirootfs-3.23.3-x86_64.tar.gz ; fi
+  mkdir kula-alpine
+  tar -C kula-alpine -xvf alpine-minirootfs-3.23.3-x86_64.tar.gz
+  alias rm='echo not yet'
+  sudo mount -t proc none kula-alpine/proc
+  sudo mount -o bind /dev kula-alpine/dev
+  cp /etc/resolv.conf kula-alpine/etc/
+  sudo chroot kula-alpine /bin/sh
+fi
 ```
 
 ## Inside chroot
