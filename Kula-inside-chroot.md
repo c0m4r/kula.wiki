@@ -46,6 +46,11 @@ CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -buildvcs=false -o kula ./cmd/
 # or build via symlink
 ln -s /root/go/bin/go1.26.1 /root/go/bin/go
 ./addons/build.sh
+# check
+go install golang.org/x/vuln/cmd/govulncheck@latest
+wget -O- -nv https://golangci-lint.run/install.sh | sh -s v2.11.3
+./addons/check.sh
+
 ```
 
 ## Remove chroot / Cleanup
