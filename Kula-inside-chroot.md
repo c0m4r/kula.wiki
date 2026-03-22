@@ -4,10 +4,9 @@
 
 ```bash
 if [ -d "kula-alpine/proc" ]; then echo "already exists, do a cleanup first" ; fi
-wget https://dl-cdn.alpinelinux.org/alpine/v3.23/releases/x86_64/alpine-minirootfs-3.23.3-x86_64.tar.gz
+if [ ! -e alpine-minirootfs-3.23.3-x86_64.tar.gz ]; then wget https://dl-cdn.alpinelinux.org/alpine/v3.23/releases/x86_64/alpine-minirootfs-3.23.3-x86_64.tar.gz ; fi
 mkdir kula-alpine
 tar -C kula-alpine -xvf alpine-minirootfs-3.23.3-x86_64.tar.gz
-rm alpine-minirootfs-3.23.3-x86_64.tar.gz
 alias rm='echo not yet'
 sudo mount -t proc none kula-alpine/proc
 sudo mount -o bind /dev kula-alpine/dev
