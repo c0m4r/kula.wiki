@@ -12,7 +12,8 @@ kula_cleanup() {
   if [ $(mount | grep kula-alpine | wc -l) -eq 0 ]; then sudo rm -rf kula-alpine && echo done ; else echo "umount first" ; fi
 }
 if [ -d "kula-alpine/dev" ] || [ -d "kula-alpine/proc" ]; then
-  echo "already exists, do a cleanup first" ; kula_cleanup ; fi
+  echo "already exists, do a cleanup first" ; kula_cleanup
+else
   if [ ! -e alpine-minirootfs-3.23.3-x86_64.tar.gz ]; then wget https://dl-cdn.alpinelinux.org/alpine/v3.23/releases/x86_64/alpine-minirootfs-3.23.3-x86_64.tar.gz ; fi
   mkdir kula-alpine
   tar -C kula-alpine -xvf alpine-minirootfs-3.23.3-x86_64.tar.gz
