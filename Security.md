@@ -21,11 +21,26 @@ To use the full potential of Landlock, ABI v4 is required, which is available in
 
 #### Security headers
 
-Strict Content-Security-Policy with no external JS sources to prevent XSS attacks.
+Kula has a built-in strict Content-Security-Policy with no external JS sources to prevent XSS attacks. We also use [nonces](https://developer.mozilla.org/en-US/docs/Glossary/Nonce) for all JS files.
+
+#### Subresource Integrity
+
+Kula calculates [SRI](https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Subresource_Integrity) checksums for each JS files loaded by the dashboard in order to prevent manipulation of scripts.
+
+A side effect of using SRI may be problems loading the dashboard after updates, as checksums are stored in the cache. Therefore, if the dashboard doesn't load and you see SRI-related errors in the console, you should clear the cache (hit CTRL+F5 or CTRL+SHIT+R once and if it doesn't work, hit F5 after that).
 
 #### Rate limiting
 
-Rate-limiting is also present as a way of DoS / resource exhaustion attacks mitigation.
+Rate-limiting for API endpoints is also present as a way of DoS / resource exhaustion attacks mitigation.
+
+However, Kula should also be secured with external, global rate-limiting mechanisms.
+
+You must experiment with the vaules but what should be enough:
+
+* 10 req/s with burst 20
+* 20 req/s
+* 100 req / 10s
+* connections/IP: 5
 
 #### Authentication
 
