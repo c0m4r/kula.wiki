@@ -40,7 +40,7 @@ chmod 600 /path/to/kula/config.yaml
 
 You might want to block Kula from making outbound connections, as an additional measure against supply chain attacks.
 
-This can be achieved using firewall rules.
+This can be achieved using firewall rules. You must however run kula on a separate user account first, as firewall rules are based on user's UID.
 
 #### iptables
 
