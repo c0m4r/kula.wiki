@@ -2,7 +2,7 @@
 
 For a read-only monitoring dashboard some Kula's security features may seem overkill, but they are available to those interested.
 
-It's best to hide the dashboard behind a firewall or VPN. If you want to expose it publicly, I recommend using a reverse proxy with HTTPS like nginx.
+It's best to hide the dashboard behind a firewall or VPN. If you want to expose it publicly, I recommend using a [reverse proxy](https://github.com/c0m4r/kula/wiki/Running-behind-reverse-proxy-(nginx)) with HTTPS like nginx.
 
 ## Security features
 
