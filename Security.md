@@ -16,6 +16,9 @@ We use [Landlock](https://landlock.io/) for sandboxing to limit potential attack
 
 To use the full potential of Landlock, ABI v4 is required, which is available in Linux kernel version 6.7+.
 
+> [!IMPORTANT]
+> When using application monitoring, i.e. nginx or postgres Landlock sandbox will open connections to TCP ports that these application use, however it will open possiblity for connection to **any** service listening on these ports, also external ones. You might want to supplement it with [firewall rules](#stateful-egress-filtering).
+
 #### Security headers
 
 Strict Content-Security-Policy with no external JS sources to prevent XSS attacks.
