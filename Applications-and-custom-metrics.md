@@ -1,5 +1,8 @@
 Kula provides application monitoring with native support for popular server services like Docker/Podman containers, nginx, and PostgreSQL. With custom metrics it also allows you to track virtually any application.
 
+> [!IMPORTANT]
+> Security Note: Enabling applications monitoring requires a relaxation of the Landlock sandbox restrictions. Please refer to our [Security](https://github.com/c0m4r/kula/wiki/Security#landlock) wiki to learn more.
+
 # Native Integrations
 
 ## Nginx Monitoring
@@ -34,8 +37,33 @@ applications:
     status_url: "http://localhost/status"
 ```
 
-> [!IMPORTANT]
-> Security Note: Enabling nginx monitoring requires a relaxation of the Landlock sandbox restrictions. Please refer to our [Security](https://github.com/c0m4r/kula/wiki/Security#landlock) wiki to learn more.
+## Apache2 Monitoring
+
+Kula integrates with the mod_status module to collect real-time performance data. The agent connects directly to your designated status URL to parse and report metrics.
+
+Requires: a2enmod status
+
+Sample apache2 configuration:
+
+```apache
+<VirtualHost *:80>
+    DocumentRoot "/tmp"
+    ServerName localhost
+    <Location /server-status>
+        SetHandler server-status
+        Require local
+    </Location>
+</VirtualHost>
+```
+
+Kula configuration:
+
+```yaml
+applications:
+  apache2:
+    enabled: true
+    status_url: "http://localhost/server-status?auto"
+```
 
 ## PostgreSQL Monitoring
 
@@ -80,9 +108,6 @@ applications:
 
 For Unix socket: set host to socket directory, port to 0.
 
-> [!IMPORTANT]
-> Security Note: Enabling PostgreSQL monitoring requires a relaxation of the Landlock sandbox restrictions. Please refer to our [Security](https://github.com/c0m4r/kula/wiki/Security#landlock) wiki to learn more.
-
 ## Container Monitoring (Docker & Podman)
 
 Kula features native, socket-based monitoring for Docker and Podman, with auto-discovery enabled by default for all active containers.
@@ -103,6 +128,41 @@ applications:
     # socket_path: "/var/run/docker.sock"
     # Filter by container name or ID prefix. Empty = monitor all running containers.
     # containers: ["my-app", "postgres-db"]
+```
+
+## MySQL / MariaDB monitoring
+
+Connects via go-sql-driver/mysql. Supports TCP and Unix socket.
+
+For Unix socket: set host to the socket path (e.g. /var/run/mysqld/mysqld.sock), port to 0.
+
+Quick setup:
+
+```bash
+sudo mysql
+```
+
+Create a read-only monitoring user:
+
+```sql
+CREATE USER 'kula_monitor'@'127.0.0.1' IDENTIFIED BY 'changeme';
+GRANT PROCESS, REPLICATION CLIENT ON *.* TO 'kula_monitor'@'127.0.0.1';
+FLUSH PRIVILEGES;
+```
+
+Kula configuration:
+
+```yaml
+applications:
+  mysql:
+    enabled: true
+    host: "127.0.0.1"
+    port: 3306
+    user: "kula_monitor"
+    password: "secret"
+    # Database to connect to. Leave empty — SHOW GLOBAL STATUS and
+    # @@max_connections are server-wide and don't require a database.
+    dbname: ""
 ```
 
 # Custom Metrics & Extensibility
