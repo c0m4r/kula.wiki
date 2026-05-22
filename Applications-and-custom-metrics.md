@@ -123,7 +123,7 @@ sudo mysql
 Create a read-only monitoring user:
 
 ```sql
-CREATE USER 'kula_monitor'@'127.0.0.1' IDENTIFIED BY 'changeme';
+CREATE USER 'kula_monitor'@'127.0.0.1' IDENTIFIED BY 'secret';
 GRANT PROCESS, REPLICATION CLIENT ON *.* TO 'kula_monitor'@'127.0.0.1';
 FLUSH PRIVILEGES;
 ```
