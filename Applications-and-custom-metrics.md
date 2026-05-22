@@ -108,28 +108,6 @@ applications:
 
 For Unix socket: set host to socket directory, port to 0.
 
-## Container Monitoring (Docker & Podman)
-
-Kula features native, socket-based monitoring for Docker and Podman, with auto-discovery enabled by default for all active containers.
-
-* Filtering: You can use inclusion/exclusion rules based on Container Name or ID to focus on specific workloads.
-* Fallback Mechanism: If the socket is unavailable, Kula falls back to raw cgroups. Note that in fallback mode, container name mapping is unavailable, and metrics are reported via IDs.
-
-```yaml
-applications:
-  # Container monitoring (Docker / Podman)
-  # Discovery modes (logged at startup):
-  #   - "socket": uses the container runtime API for discovery + cgroups v2 for metrics
-  #   - "cgroups": fallback when no socket is available (no container name mapping)
-  # The socket_path is auto-detected by default; set it explicitly if using a
-  # non-standard location or rootless Podman.
-  containers:
-    enabled: true
-    # socket_path: "/var/run/docker.sock"
-    # Filter by container name or ID prefix. Empty = monitor all running containers.
-    # containers: ["my-app", "postgres-db"]
-```
-
 ## MySQL / MariaDB monitoring
 
 Connects via go-sql-driver/mysql. Supports TCP and Unix socket.
@@ -163,6 +141,28 @@ applications:
     # Database to connect to. Leave empty — SHOW GLOBAL STATUS and
     # @@max_connections are server-wide and don't require a database.
     dbname: ""
+```
+
+## Container Monitoring (Docker & Podman)
+
+Kula features native, socket-based monitoring for Docker and Podman, with auto-discovery enabled by default for all active containers.
+
+* Filtering: You can use inclusion/exclusion rules based on Container Name or ID to focus on specific workloads.
+* Fallback Mechanism: If the socket is unavailable, Kula falls back to raw cgroups. Note that in fallback mode, container name mapping is unavailable, and metrics are reported via IDs.
+
+```yaml
+applications:
+  # Container monitoring (Docker / Podman)
+  # Discovery modes (logged at startup):
+  #   - "socket": uses the container runtime API for discovery + cgroups v2 for metrics
+  #   - "cgroups": fallback when no socket is available (no container name mapping)
+  # The socket_path is auto-detected by default; set it explicitly if using a
+  # non-standard location or rootless Podman.
+  containers:
+    enabled: true
+    # socket_path: "/var/run/docker.sock"
+    # Filter by container name or ID prefix. Empty = monitor all running containers.
+    # containers: ["my-app", "postgres-db"]
 ```
 
 # Custom Metrics & Extensibility
