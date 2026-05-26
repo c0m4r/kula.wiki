@@ -165,6 +165,9 @@ applications:
     # containers: ["my-app", "postgres-db"]
 ```
 
+> [!IMPORTANT]
+> The user you're running kula on must have permissions to read docker unix socket. On Debian/Ubuntu you can simply add kula user to the docker group with `usermod -a -G docker kula`
+
 # Custom Metrics & Extensibility
 
 If a native module doesn't exist for your specific use case, you can define Custom Metrics.
