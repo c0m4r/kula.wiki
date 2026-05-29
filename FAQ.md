@@ -52,4 +52,4 @@ There's no way. This project is not for sale and never will be. You don't sell o
 
 ## Space Invaders? Really?
 
-I like easter eggs in games and software. We shouldn't take everything so seriously. Besides, after a difficult problem solving, everyone deserves a moment of entertainment. Please note that the game code is in separate static files, independent of the main program. You can easily remove it if you want.
+I like easter eggs in games and software. We shouldn't take everything so seriously. Besides, after a difficult problem solving, everyone deserves a moment of entertainment. Please note that the game code is in separate static files, independent of the main program. You can easily disable or remove it if you want.
