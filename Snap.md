@@ -18,7 +18,7 @@ This guide is split into two halves:
 - **[For maintainers](#%EF%B8%8F-for-maintainers)** — build, test, and publish the snap.
 
 If you need *full* parity with a normal install (every collector, no sandbox
-caveats), use the [`.deb`/`.rpm`/tarball](README.md#-installation) instead — see
+caveats), use the [`.deb`/`.rpm`/tarball](https://github.com/c0m4r/kula/?tab=readme-ov-file#-installation) instead — see
 [Strict confinement: the trade-off](#strict-confinement-the-trade-off).
 
 ## Contents
