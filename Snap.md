@@ -229,10 +229,10 @@ you need them:
 
 | File | Purpose |
 |---|---|
-| [snap/snapcraft.yaml](snap/snapcraft.yaml) | The snap recipe — strict/`core24`, `go` plugin build-from-source, the `kula` (CLI) + `daemon` apps, plugs, and `platforms` for amd64/arm64/riscv64 |
-| [snap/local/launch](snap/local/launch) | Runtime wrapper shared by both apps: seeds `config.yaml` on first run and points `KULA_DIRECTORY` at `$SNAP_COMMON/data` |
-| [addons/build_snap.sh](addons/build_snap.sh) | Build helper: host arch, `cross`/`all`, or `--remote` |
-| [addons/release.sh](addons/release.sh) | Runs `build_snap.sh cross` alongside the deb/rpm/tarball artifacts (skipped if snapcraft is absent) |
+| [snap/snapcraft.yaml](https://github.com/c0m4r/kula/blob/main/snap/snapcraft.yaml) | The snap recipe — strict/`core24`, `go` plugin build-from-source, the `kula` (CLI) + `daemon` apps, plugs, and `platforms` for amd64/arm64/riscv64 |
+| [snap/local/launch](https://github.com/c0m4r/kula/blob/main/snap/local/launch) | Runtime wrapper shared by both apps: seeds `config.yaml` on first run and points `KULA_DIRECTORY` at `$SNAP_COMMON/data` |
+| [addons/build_snap.sh](https://github.com/c0m4r/kula/blob/main/addons/build_snap.sh) | Build helper: host arch, `cross`/`all`, or `--remote` |
+| [addons/release.sh](https://github.com/c0m4r/kula/blob/main/addons/release.sh) | Runs `build_snap.sh cross` alongside the deb/rpm/tarball artifacts (skipped if snapcraft is absent) |
 
 Key design points:
 
