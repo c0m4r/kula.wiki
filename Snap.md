@@ -266,8 +266,23 @@ sudo usermod -aG lxd "$USER"   # log out/in so the group takes effect
 **On Arch / Manjaro:** snapd itself must be installed first (it isn't shipped by
 default):
 
+Arch have snapd in AUR only:
+
+```bash
+git clone https://aur.archlinux.org/snapd.git
+cd snapd
+makepkg -si
+```
+
+Manjaro has snapd in the repositories so you can install via pacman:
+
 ```bash
 pacman -S snapd
+```
+
+Once snap is installed continue the setup:
+
+```bash
 sudo systemctl enable --now snapd.socket
 sudo ln -s /var/lib/snapd/snap /snap     # so /snap/bin works
 reboot # required
