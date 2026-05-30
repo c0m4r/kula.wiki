@@ -1,6 +1,7 @@
 Available articles:
 
-- [Installation](https://github.com/c0m4r/kula?tab=readme-ov-file#-installation) | Other installation methods: [Docker](https://hub.docker.com/r/c0m4r/kula) | [Inside chroot](https://github.com/c0m4r/kula/wiki/Kula-inside-chroot) | [Alpine Linux](https://github.com/c0m4r/kula/wiki/Alpine-Linux) | [Void Linux](https://github.com/c0m4r/kula/wiki/Void-Linux)
+- [Installation](https://github.com/c0m4r/kula?tab=readme-ov-file#-installation)
+- Custom installation methods: [Docker](https://hub.docker.com/r/c0m4r/kula) | [Snap](https://github.com/c0m4r/kula/wiki/Snap) | [Inside chroot](https://github.com/c0m4r/kula/wiki/Kula-inside-chroot) | [Alpine Linux](https://github.com/c0m4r/kula/wiki/Alpine-Linux) | [Void Linux](https://github.com/c0m4r/kula/wiki/Void-Linux)
 - [Usage](https://github.com/c0m4r/kula?tab=readme-ov-file#-usage)
 - [Configuration](https://github.com/c0m4r/kula/blob/main/config.example.yaml)
 - [AI assistant with Ollama](https://github.com/c0m4r/kula/wiki/AI-assistant-with-Ollama)
