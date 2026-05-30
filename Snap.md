@@ -29,7 +29,7 @@ caveats), use the [`.deb`/`.rpm`/tarball](https://github.com/c0m4r/kula/?tab=rea
   - [Connecting interfaces — unlocking collectors](#connecting-interfaces--unlocking-collectors)
   - [Configuring and operating Kula](#configuring-and-operating-kula)
   - [Known limitations under strict confinement](#known-limitations-under-strict-confinement)
-- [For maintainers](#-for-maintainers)
+- [For maintainers](#%EF%B8%8F-for-maintainers)
   - [How the snap is wired](#how-the-snap-is-wired)
   - [Build prerequisites](#build-prerequisites)
   - [Building](#building)
