@@ -15,7 +15,7 @@ system-wide data it needs once you **connect the right interfaces**.
 This guide is split into two halves:
 
 - **[For users](#-for-users)** — install Kula and unlock its collectors inside the sandbox.
-- **[For maintainers](#-for-maintainers)** — build, test, and publish the snap.
+- **[For maintainers](#%EF%B8%8F-for-maintainers)** — build, test, and publish the snap.
 
 If you need *full* parity with a normal install (every collector, no sandbox
 caveats), use the [`.deb`/`.rpm`/tarball](README.md#-installation) instead — see
