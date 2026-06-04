@@ -504,6 +504,7 @@ path. This is normal for monitoring snaps.
 | `snapcraft` build fails on Arch/Manjaro destructively | Host base ≠ `core24` | Don't use `--destructive-mode`; use the LXD backend |
 | Confinement seems to allow everything on Arch/Manjaro | Partial AppArmor support | Expected; test real confinement in an Ubuntu 24.04 VM |
 | `snap install` rejects the local file | Unsigned local build | Add `--dangerous` (and `--devmode` for an unconfined smoke test) |
+| A network related operation failed in a context of no network access. | docker iptables rules blocking access | `sudo iptables -P FORWARD ACCEPT` |
 
 ---
 
