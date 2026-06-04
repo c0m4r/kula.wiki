@@ -1,4 +1,4 @@
-# Backups
+# Backup
 
 Kula can take scheduled, consistent snapshots of its storage tier files.
 
