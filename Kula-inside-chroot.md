@@ -31,9 +31,9 @@ fi
 export PATH="/bin:/usr/bin"
 cd /opt
 mkdir kula
-wget https://github.com/c0m4r/kula/releases/download/0.17.3/kula-0.17.3-amd64.tar.gz
-echo "464f5aa1c1b402cd167cf1695231d6cd4416b7593139f664c9a2112713976538 kula-0.17.3-amd64.tar.gz" | sha256sum -c || rm -f kula-0.17.3-amd64.tar.gz
-tar -xvf kula-0.17.3-amd64.tar.gz
+wget https://github.com/c0m4r/kula/releases/download/0.18.3/kula-0.18.3-amd64.tar.gz
+echo "b1196aee70709215586f818e2ee377bfa1ceb5b182020579199898aa717e253b kula-0.18.3-amd64.tar.gz" | sha256sum -c || rm -f kula-0.18.3-amd64.tar.gz
+tar -xvf kula-0.18.3-amd64.tar.gz
 cd kula
 chmod +x kula
 ./kula
