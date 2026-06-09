@@ -45,8 +45,8 @@ chmod +x kula
 export PATH="/root/go/bin:/bin:/usr/bin:/sbin:/usr/sbin"
 cd /opt
 apk add bash git go
-git clone https://github.com/c0m4r/kula.git
-cd kula
+git clone https://github.com/c0m4r/kula.git kula_source
+cd kula_source
 GO_VER=$(grep ^go go.mod | awk '{print $2}')
 go install golang.org/dl/go${GO_VER}@latest
 # build via alias
