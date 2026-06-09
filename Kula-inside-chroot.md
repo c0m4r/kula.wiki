@@ -55,7 +55,7 @@ go download
 go get -u ./...
 CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -buildvcs=false -o kula ./cmd/kula/
 # or build via symlink
-ln -s /root/go/bin/go1.26.1 /root/go/bin/go
+ln -s /root/go/bin/go${GO_VER} /root/go/bin/go
 ./addons/build.sh
 # check
 go install golang.org/x/vuln/cmd/govulncheck@latest
