@@ -403,16 +403,16 @@ review-tools.snap-review dist/kula-*-amd64.snap
 snapcraft register kula
 
 # Upload each architecture and release it to a channel
-snapcraft upload --release=stable dist/kula-0.17.2-amd64.snap
-snapcraft upload --release=stable dist/kula-0.17.2-arm64.snap
-snapcraft upload --release=stable dist/kula-0.17.2-riscv64.snap
+snapcraft upload --release=stable dist/kula-0.18.7-amd64.snap
+snapcraft upload --release=stable dist/kula-0.18.7-arm64.snap
+snapcraft upload --release=stable dist/kula-0.18.7-riscv64.snap
 ```
 
 Channels are `<track>/<risk>` — use `edge`/`beta`/`candidate` for testing and
 promote to `stable` once verified:
 
 ```bash
-snapcraft upload --release=edge dist/kula-0.17.2-amd64.snap
+snapcraft upload --release=edge dist/kula-0.18.7-amd64.snap
 # later, promote a known-good revision:
 snapcraft release kula <revision> stable
 snapcraft status kula            # see what's in each channel/arch
@@ -446,7 +446,7 @@ snapcraft export-login kula-creds.txt
 export SNAPCRAFT_STORE_CREDENTIALS="$(cat kula-creds.txt)"
 
 snapcraft register kula
-snapcraft upload --release=stable dist/kula-0.17.2-amd64.snap
+snapcraft upload --release=stable dist/kula-0.18.7-amd64.snap
 ```
 
 Scope and time-limit the credential (it's a secret that grants upload rights).
@@ -471,7 +471,7 @@ sudo apt update && sudo apt install -y gnome-keyring
 dbus-run-session -- bash                 # sub-shell with a D-Bus session
   gnome-keyring-daemon --unlock <<< ''   # unlock with an empty password
   snapcraft login                        # now succeeds; stored in the keyring
-  snapcraft upload --release=stable dist/kula-0.17.2-amd64.snap
+  snapcraft upload --release=stable dist/kula-0.18.7-amd64.snap
 ```
 
 ## Requesting interface auto-connection
