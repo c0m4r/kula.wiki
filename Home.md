@@ -7,6 +7,7 @@ Available articles:
 - [Backup](https://github.com/c0m4r/kula/wiki/Backup)
 - [AI assistant with Ollama](https://github.com/c0m4r/kula/wiki/AI-assistant-with-Ollama)
 - [Security](https://github.com/c0m4r/kula/wiki/Security)
+- [Privacy](https://github.com/c0m4r/kula#-privacy)
 - [Running behind reverse proxy (nginx)](https://github.com/c0m4r/kula/wiki/Running-behind-reverse-proxy-(nginx))
 - [GPU monitoring](https://github.com/c0m4r/kula/wiki/GPU-monitoring)
 - [Prometheus metrics](https://github.com/c0m4r/kula/wiki/Prometheus-metrics)
