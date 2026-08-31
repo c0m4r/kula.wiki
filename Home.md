@@ -10,7 +10,7 @@ Available articles:
 - [Running behind reverse proxy (nginx)](https://github.com/c0m4r/kula/wiki/Running-behind-reverse-proxy-(nginx))
 - [GPU monitoring](https://github.com/c0m4r/kula/wiki/GPU-monitoring)
 - [Prometheus metrics](https://github.com/c0m4r/kula/wiki/Prometheus-metrics)
-- [Applications and custom metrics](https://github.com/c0m4r/kula/wiki/Applications-and-custom-metrics)
+- [Applications and custom metrics](https://github.com/c0m4r/kula/wiki/Applications-and-custom-metrics) (Docker, nginx, apache, mysql, postgres)
 
 ---
 
