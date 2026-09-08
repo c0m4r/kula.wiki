@@ -10,7 +10,7 @@ Available articles:
 - [Privacy](https://github.com/c0m4r/kula#-privacy)
 - [Running behind reverse proxy (nginx)](https://github.com/c0m4r/kula/wiki/Running-behind-reverse-proxy-(nginx))
 - [GPU monitoring](https://github.com/c0m4r/kula/wiki/GPU-monitoring)
-- [Prometheus metrics](https://github.com/c0m4r/kula/wiki/Prometheus-metrics)
+- [Prometheus metrics](https://github.com/c0m4r/kula/blob/main/docs/user/11-prometheus.md)
 - [Applications and custom metrics](https://github.com/c0m4r/kula/wiki/Applications-and-custom-metrics) - docker/podman containers, nginx, apache, mysql, postgres, custom
 
 ---
