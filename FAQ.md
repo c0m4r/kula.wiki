@@ -53,3 +53,7 @@ There's no way. This project is not for sale and never will be. You don't sell o
 ## Space Invaders? Really?
 
 I like easter eggs in games and software. We shouldn't take everything so seriously. Besides, after a difficult problem solving, everyone deserves a moment of entertainment. Please note that the game code is in separate static files, independent of the main program. You can easily disable or remove it if you want.
+
+## How can I support your work?
+
+A simple "thank you" is fine. If you would like to provide financial support, please make a donation to [Jungle Keepers](https://junglekeepers.org/donate). Why? Go to the nearest botanical garden and step into the tropical zone. It is merely a taste, but perhaps, like me, you will see the beauty in the nature we are destroying.
