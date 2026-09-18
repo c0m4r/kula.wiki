@@ -1,5 +1,7 @@
 Kula features an AI assistant via [Ollama](https://github.com/ollama/ollama).
 
+https://github.com/c0m4r/kula/blob/main/docs/user/10-ai-assistant.md
+
 It's disabled by default and you can enable it in the config.
 
 It's recommended to use models like [Gemma4](https://ollama.com/library/gemma4) or [Qwen3.5](https://ollama.com/library/qwen3.5), however only capable models, with higher number of parameters and less aggressive quantization will be actually usefull. Smaller models will hallucinate a lot and produce inaccurate responses with false positives.
