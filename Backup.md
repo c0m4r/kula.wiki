@@ -1,5 +1,7 @@
 # Backup
 
+https://github.com/c0m4r/kula/blob/main/docs/user/12-backups.md
+
 Kula can take scheduled, consistent snapshots of its storage tier files.
 
 Backups are disabled by default. Set `backup.enabled = true` in config.yaml and restart Kula to enable them.
