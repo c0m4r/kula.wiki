@@ -1,8 +1,8 @@
 ```bash
 cd /opt
-wget https://github.com/c0m4r/kula/releases/download/0.20.1/kula-0.20.1-amd64.tar.gz
-echo "2ac30eea63bf97d57db37e0cfaf058cfa5d9b6d48935785fe1876c9a0fbed4f8 kula-0.20.1-amd64.tar.gz" | sha256sum -c || rm -f kula-0.20.1-amd64.tar.gz
-tar -xvf kula-0.20.1-amd64.tar.gz
+wget https://github.com/c0m4r/kula/releases/download/0.20.3/kula-0.20.3-amd64.tar.gz
+echo "cfd8a88f16bbe820a5df200557595e7f79758ba7144fe79afbc1207c781b6d56 kula-0.20.3-amd64.tar.gz" | sha256sum -c || rm -f kula-0.20.3-amd64.tar.gz
+tar -xvf kula-0.20.3-amd64.tar.gz
 cd kula
 useradd kula
 cp kula /usr/bin/
