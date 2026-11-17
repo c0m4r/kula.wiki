@@ -1,72 +1,146 @@
+<div align="center">
+
+<img width="128" alt="Kula" src="https://kula.ovh/kula.svg" />
+
 # K U L A
 
 **轻量、自包含的 Linux® 服务器监控工具。**
 
-[🌏 网站](https://kula.ovh/?lang=zh) | [👀 演示](https://demo.kula.ovh/) | [🐋 Docker Hub](https://hub.docker.com/r/c0m4r/kula)
+[🌏 官网](https://kula.ovh) | [👀 演示](https://demo.kula.ovh/) | [🐋 Docker Hub](https://hub.docker.com/r/c0m4r/kula) | [📦 发布版本](https://github.com/c0m4r/kula/releases)
 
 零依赖。无需外部数据库。单个二进制文件。部署即用。
 
----
+<img src="https://kula.ovh/dark.png" alt="Kula" />
 
-## 📦 功能简介
+</div>
 
-Kula 通过直接读取 `/proc` 和 `/sys` 目录，每秒采集一次系统各项指标。采集到的数据存储在内置的分层环形缓冲区（ring-buffer）存储引擎中，并可以通过实时的 Web UI 仪表板和终端 TUI 进行展示。
+## 📦 功能
+
+Kula 每秒直接从 `/proc` 和 `/sys` 读取系统指标,将其存入内置的分层环形缓冲区存储引擎,并通过实时 Web 仪表盘、终端界面(TUI)和 Prometheus 端点提供数据。
 
 | 指标 | 采集内容 |
-| :--- | :--- |
-| **CPU** | 总使用率（用户、系统、iowait、中断、软中断、窃取） + 核心数 |
-| **负载 (Load)** | 1 / 5 / 15 分钟平均负载，运行中及总任务数 |
-| **内存** | 总量、空闲、可用、已用、缓冲、缓存、共享内存 |
-| **交换分区 (Swap)** | 总量、空闲、已用 |
-| **网络** | 各接口吞吐量 (Mbps)、每秒包数、错误、丢包；TCP 错误/秒、重置/秒、已建立连接数；套接字计数 |
-| **磁盘** | 各设备 I/O（读/写 字节/秒, 读/写 次数/秒 IOPS）；文件系统使用率 |
-| **系统** | 运行时间、熵、时钟同步、主机名、在线用户数 |
-| **进程** | 运行中、睡眠、阻塞、僵尸进程计数 |
-| **自身** | Kula 自身的 CPU 占用率、RSS 内存、打开的文件描述符数量 |
-| **温度** | CPU 和磁盘温度 |
+|------|----------|
+| **CPU** | 总使用率(user、system、iowait、irq、softirq、steal)+ 核心数 |
+| **GPU** | 负载、功耗、显存 |
+| **负载** | 1 / 5 / 15 分钟平均值,运行中及总任务数 |
+| **内存** | 总量、空闲、可用、已用、buffers、cached、shmem |
+| **交换空间** | 总量、空闲、已用 |
+| **网络** | 每个接口的吞吐量、每秒包数、错误、丢包;TCP 统计;套接字 |
+| **磁盘** | 每个设备的 I/O(字节/秒、IOPS);文件系统使用情况 |
+| **系统** | 运行时间、熵、时钟同步、主机名、登录用户数 |
+| **进程** | 运行、睡眠、阻塞、僵尸进程数 |
+| **Kula 自身** | Kula 的 CPU、RSS 内存、打开的文件描述符 |
+| **温度** | CPU、GPU 和磁盘温度 |
+| **电池** | 电源 / 电池状态 |
+| **容器** | Docker、podman、cgroups |
+| **应用** | PostgreSQL、MySQL/MariaDB、nginx、apache2 |
+| **自定义** | 通过自定义指标监控任何内容 |
 
----
+### 主要特性
 
-## 🪩 工作原理
+- **Web 仪表盘** — 实时图表、历史数据平移与缩放、Min–Max 区间带、Focus 和 TV 模式、可重新排列的卡片、硬件信息页面,支持 26 种语言。
+- **终端界面** — 通过 SSH 快速实时查看,包含已存储历史数据的图表。
+- **分层存储** — 固定大小的环形缓冲区文件保存 1 秒原始样本以及 1 分钟和 5 分钟聚合数据。无需运维数据库。
+- **应用监控** — nginx、Apache2、PostgreSQL、MySQL/MariaDB、容器,以及自定义指标。
+- **Prometheus 导出器** — 将 Kula 接入现有的可观测性体系。
+- **AI 助手** — 可选的指标对话功能,由本地 Ollama 模型驱动。
+- **身份验证** — 可选的 Argon2id 登录,支持多用户。
+- **备份** — 定时生成存储数据快照。
+- **默认安全** — 严格的响应头、CSRF 防护、速率限制、DNS 重绑定防护,以及限制文件和网络访问的Landlock 沙箱。
 
-### 存储引擎
+## ⚙️ 工作原理
 
-数据持久化在按层级划分的**预分配环形缓冲区文件**中。每个层级文件都有固定的最大容量——当文件填满时，新数据将覆盖最旧的条目。这保证了磁盘占用是可预测且受限的，无需手动清理。
-
-- **第 1 层 (Tier 1)** — 原始 1 秒采样数据（默认 250 MB）
-- **第 2 层 (Tier 2)** — 1 分钟指标聚合（平均值/最小值/最大值）（默认 150 MB）
-- **第 3 层 (Tier 3)** — 5 分钟指标聚合（平均值/最小值/最大值）（默认 50 MB）
-
-### HTTP 服务器
-
-后端 HTTP 服务器提供 REST API 和用于实时流传输的 WebSocket 接口。身份验证是可选的——开启后，会使用带有盐值的 Argon2id 哈希和会话 Cookie。值得一提的是，Kula 极为尊重您的隐私：它可以在物理隔离网络中工作，且不会调用任何外部服务。
-
-### 仪表板 (Dashboard)
-
-前端是一个嵌入在二进制文件中的单页应用 (SPA)。基于 Chart.js 构建，并带有定制s SVG 仪表盘。它通过 WebSocket 连接获取实时更新，并在查看较长时间段的历史数据时回退到历史 API。主要特性包括：
-
-- 交互式缩放：支持拖动选择（自动暂停实时流）
-- 聚焦模式：仅显示感兴趣的特定图表
-- 可配置的 Y 轴范围：支持手动限制或自动检测
-- 设备选择器：支持特定网卡、磁盘和温度监控
-- 布局切换：支持网格或堆叠列表布局
-- 报警系统：针对时钟同步、低熵和系统过载提供警报
-- 现代审美：支持亮色/暗色主题切换
-
----
-
-## 💾 安装与使用
-
-Kula 旨在通过单个二进制文件提供所有功能。你只需将其上传到服务器即可运行，无需担心安装其他任何东西，因为它没有任何依赖。
-
-除了 Web 界面外，Kula 还提供了一个用于终端监控的交互式 TUI 界面。
-
-```bash
-sh -c "$(curl -fsSL https://raw.githubusercontent.com/c0m4r/kula/refs/heads/main/addons/install.sh)"
+```
+    ╭──────────────────────────────────────────────╮
+    │                  Linux Kernel                │
+    │      /proc/stat  /proc/meminfo  /sys/...     │
+    ╰───────────────────────┬──────────────────────╯
+                            │ Read every 1s
+                            ▼
+    ╭──────────────────────────────────────────────╮
+    │                   Collectors                 │
+    ╰───────────────────────┬──────────────────────╯
+                            │ Live Data
+         ╭──────────────────┼─────────────────────╮
+         ▼                  ▼                     ▼
+╭─────────────────╮  ╭────────────────╮  ╭─────────────────╮
+│ Storage Engine  │  │   Web Server   │  │   TUI Terminal  │
+╰───┬─────────────╯  ╰──────┬─────────╯  ╰─────────────────╯
+    ▼                       ▼
+╭──────────┬──────────┬──────────╮   ╭───────────────╮
+│  Tier 0  │  Tier 1  │  Tier 2  │   │   Dashboard   │
+│    1s    │    1m    │    5m    │   ╰───────────────╯
+╰──────────┴──────────┴──────────╯
 ```
 
----
+Kula 将指标写入固定大小的二进制文件,这些文件以环形缓冲区的方式工作:文件写满后,新数据会覆盖最旧的数据。较旧的数据会在下一层中聚合:
+
+- **Tier 0** — 每秒原始样本
+- **Tier 1** — 每分钟聚合
+- **Tier 2** — 每 5 分钟聚合
+
+## 💾 安装
+
+Kula 是一个无依赖的单一二进制文件:上传到服务器并运行即可。提供 **amd64**、**arm64** 和 **riscv64** 架构的软件包。
+
+安装方式:
+
+- 引导式安装程序
+- 独立二进制文件(tar.gz 压缩包)
+- Docker
+- `.deb` 软件包(Debian / Ubuntu)
+- `.rpm` 软件包(RHEL / Fedora / CentOS / Rocky / Alma)
+- AUR(Arch Linux / Manjaro)
+- Snap
+- 从源码构建(需要 Go)
+
+最新的命令和校验和请参阅 [README](https://github.com/c0m4r/kula#-installation) 和 [安装文档](https://github.com/c0m4r/kula/blob/main/docs/user/02-installation.md)。下载地址:[Releases](https://github.com/c0m4r/kula/releases)。
+
+> 切勿不加思考地将命令粘贴到终端中。即使校验了校验和,也无法替代审查代码。
+
+## 💻 使用
+
+启动 Kula:
+
+```bash
+./kula
+```
+
+仪表盘地址:http://localhost:27960
+
+可以在 `config.yaml` 中或通过环境变量 `KULA_LISTEN` 和 `KULA_PORT` 修改端口和监听地址。
+
+终端界面:
+
+```bash
+./kula tui
+```
+
+为可选的登录功能生成密码哈希(将输出添加到 `config.yaml` 的 `web.auth` 下):
+
+```bash
+./kula hash-password
+```
 
 ## ⚙️ 配置
 
-所有设置均位于 `config.yaml` 文件中。有关默认值的详细信息，请参阅 [config.example.yaml](config.example.yaml)。
+所有设置都在 `config.yaml` 中。[config.example.yaml](https://github.com/c0m4r/kula/blob/main/config.example.yaml)列出了每个选项及其默认值,[配置参考](https://github.com/c0m4r/kula/blob/main/docs/user/04-configuration.md)对每个选项进行了说明。
+
+## 📚 文档
+
+完整文档(英文):[docs](https://github.com/c0m4r/kula/blob/main/docs/README.md)。
+
+## 🔒 隐私
+
+Kula 完全运行在你自己的基础设施上。无需云连接或第三方 API,可在隔离网络中运行,从不向外部服务器发送数据,不展示广告,也无需注册。
+
+## 📖 许可证
+
+[GNU Affero General Public License v3.0](https://github.com/c0m4r/kula/blob/main/LICENSE)
+
+## 🫶 致谢与署名
+
+- [Linux®](https://github.com/torvalds/linux) 是 Linus Torvalds 在美国和其他国家的注册商标。
+- [Chart.js](https://www.chartjs.org/) 库 — 许可证: [MIT](https://github.com/chartjs/Chart.js/blob/master/LICENSE.md)
+- [Inter](https://github.com/rsms/inter) 字体 — 作者: Rasmus Andersson，许可证: [OFL-1.1](https://openfontlicense.org/)
+- [Press Start 2P](https://fonts.google.com/specimen/Press+Start+2P?query=CodeMan38) 字体 — 作者: CodeMan38，许可证: [OFL-1.1](https://openfontlicense.org/)
