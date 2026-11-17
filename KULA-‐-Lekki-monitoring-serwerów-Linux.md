@@ -1,99 +1,168 @@
+<div align="center">
+
+<img width="128" alt="Kula" src="https://kula.ovh/kula.svg" />
+
 # K U L A
 
-**Samowystarczalny system monitorowania serwerów Linux®.**
+**Lekkie, samowystarczalne narzędzie do monitorowania serwerów Linux®.**
 
-[🌏 Strona domowa](https://kula.ovh/?lang=pl) | [👀 Demo](https://demo.kula.ovh/) | [🐋 Docker Hub](https://hub.docker.com/r/c0m4r/kula)
+[🌏 Strona](https://kula.ovh) | [👀 Demo](https://demo.kula.ovh/) | [🐋 Docker Hub](https://hub.docker.com/r/c0m4r/kula) | [📦 Wydania](https://github.com/c0m4r/kula/releases)
 
-Zero zależności. Bez zewnętrznych baz danych. Wszystko w jednym pliku. Wrzucasz i odpalasz.
+Zero zależności. Bez zewnętrznych baz danych. Jeden plik binarny. Wgraj i uruchom.
 
----
+<img src="https://kula.ovh/dark.png" alt="Kula" />
 
-## 📦 Jak to działa?
+</div>
 
-Kula zbiera metryki systemowe co sekundę, czytając dane bezpośrednio z `/proc` oraz `/sys`. Przechowuje je we wbudowanym, warstwowym silniku pamięci typu "ring-buffer" i udostępnia je poprzez panel WWW w czasie rzeczywistym oraz interfejs terminalowy (TUI).
+## 📦 Co robi Kula
+
+Kula co sekundę odczytuje metryki systemu bezpośrednio z `/proc` i `/sys`, zapisuje je we
+wbudowanym, warstwowym silniku przechowywania opartym na buforze pierścieniowym i udostępnia
+je przez panel WWW na żywo, interfejs terminalowy (TUI) oraz endpoint Prometheusa.
 
 | Metryka | Co jest zbierane |
-| :--- | :--- |
+|---------|------------------|
 | **CPU** | Całkowite użycie (user, system, iowait, irq, softirq, steal) + liczba rdzeni |
-| **Load** | Średnie obciążenie z 1 / 5 / 15 min, liczba zadań aktywnych i całkowitych |
+| **GPU** | Obciążenie, pobór mocy, VRAM |
+| **Obciążenie** | Średnie 1 / 5 / 15 min, zadania uruchomione i wszystkie |
 | **Pamięć** | Całkowita, wolna, dostępna, użyta, bufory, cache, shmem |
 | **Swap** | Całkowity, wolny, użyty |
-| **Sieć** | Przepustowość na interfejs (Mbps), pakiety/s, błędy, odrzucenia; błędy TCP/s, resety/s, nawiązane połączenia; liczba socketów |
-| **Dyski** | I/O na urządzenie (odczyt/zapis bajtów/s, IOPS); użycie systemów plików |
-| **System** | Uptime, entropia, synchronizacja czasu, hostname, liczba zalogowanych użytkowników |
-| **Procesy** | Liczba procesów: uruchomione, uśpione, zablokowane, zombie |
-| **Self** | Użycie CPU przez Kulę, pamięć RSS, liczba otwartych deskryptorów plików |
-| **Temperatura** | Temperatury procesora (CPU) i dysków |
+| **Sieć** | Przepustowość na interfejs, pakiety/s, błędy, odrzucenia; statystyki TCP; gniazda |
+| **Dyski** | I/O na urządzenie (bajty/s, IOPS); zajętość systemów plików |
+| **System** | Czas pracy, entropia, synchronizacja zegara, nazwa hosta, liczba zalogowanych użytkowników |
+| **Procesy** | Liczba procesów działających, uśpionych, zablokowanych, zombie |
+| **Kula** | Własne zużycie CPU, pamięci RSS i deskryptorów plików |
+| **Temperatury** | CPU, GPU i dysków |
+| **Bateria** | Stan zasilania i baterii |
+| **Kontenery** | Docker, podman, cgroups |
+| **Aplikacje** | PostgreSQL, MySQL/MariaDB, nginx, apache2 |
+| **Własne metryki** | Monitoruj cokolwiek za pomocą własnych metryk |
 
----
+### Najważniejsze funkcje
 
-## 🪩 Jak to działa?
+- **Panel WWW** — wykresy na żywo, przewijanie i przybliżanie historii, pasma Min–Max, tryby
+  Focus i TV, układ kart do zmiany, strona z informacjami o sprzęcie, 26 języków.
+- **Interfejs terminalowy (TUI)** — szybki podgląd przez SSH, z wykresami zapisanej historii.
+- **Warstwowe przechowywanie** — pliki o stałym rozmiarze przechowują próbki 1-sekundowe oraz
+  agregaty 1- i 5-minutowe. Żadnej bazy danych do utrzymania.
+- **Monitorowanie aplikacji** — nginx, Apache2, PostgreSQL, MySQL/MariaDB, kontenery oraz
+  własne metryki.
+- **Eksporter Prometheusa** — podłącz Kulę do istniejącego stosu monitorującego.
+- **Asystent AI** — opcjonalny czat o metrykach, oparty na lokalnym modelu Ollama.
+- **Uwierzytelnianie** — opcjonalne logowanie (Argon2id), wielu użytkowników.
+- **Kopie zapasowe** — zaplanowane migawki danych.
+- **Bezpieczna domyślnie** — restrykcyjne nagłówki, ochrona CSRF, limity żądań, ochrona przed
+  DNS rebinding oraz piaskownica Landlock ograniczająca dostęp do plików i sieci.
 
-### Archiwum (Storage Engine)
+## ⚙️ Jak to działa
 
-Samonadpisujące się archiwum z przewidywalnym zużyciem dysku. Sampling 1s, 1m i 5m - odpalasz i zapominasz.
+```
+    ╭──────────────────────────────────────────────╮
+    │                 Jądro Linuksa                │
+    │      /proc/stat  /proc/meminfo  /sys/...     │
+    ╰───────────────────────┬──────────────────────╯
+                            │ Odczyt co 1 s
+                            ▼
+    ╭──────────────────────────────────────────────╮
+    │                   Kolektory                  │
+    ╰───────────────────────┬──────────────────────╯
+                            │ Dane na żywo
+         ╭──────────────────┼─────────────────────╮
+         ▼                  ▼                     ▼
+╭─────────────────╮  ╭────────────────╮  ╭─────────────────╮
+│  Magazyn danych │  │   Serwer WWW   │  │       TUI       │
+╰───┬─────────────╯  ╰──────┬─────────╯  ╰─────────────────╯
+    ▼                       ▼
+╭──────────┬──────────┬──────────╮   ╭───────────────╮
+│  Tier 0  │  Tier 1  │  Tier 2  │   │   Panel WWW   │
+│   1 s    │  1 min   │  5 min   │   ╰───────────────╯
+╰──────────┴──────────┴──────────╯
+```
 
-Dane są zapisywane w **wstępnie alokowanych plikach ring-buffer** dla każdej warstwy. Każdy plik ma stały maksymalny rozmiar — gdy się zapełni, nowe dane nadpisują najstarsze wpisy. Zapewnia to przewidywalne, ograniczone zużycie dysku bez potrzeby ręcznego czyszczenia logów.
+Kula zapisuje metryki do plików binarnych o stałym rozmiarze, działających jak bufor
+pierścieniowy: gdy plik się zapełni, nowe dane nadpisują najstarsze. Starsze dane są
+uśredniane w kolejnych warstwach:
 
-- **Warstwa 1 (Tier 1)** — Surowe próbki 1-sekundowe (domyślnie 250 MB)
-- **Warstwa 2 (Tier 2)** — Agregacja minutowa (Średnia/Min/Max) (domyślnie 150 MB)
-- **Warstwa 3 (Tier 3)** — Agregacja 5-minutowa (Średnia/Min/Max) (domyślnie 50 MB)
-
-### Serwer HTTP
-
-Serwer HTTP na backendzie udostępnia API REST oraz endpoint WebSocket do strumieniowania danych na żywo. Autentykacja jest opcjonalna — po włączeniu używa hashowania Argon2id z solą oraz sesyjnych plików cookie. Warto podkreślić, że Kula w pełni szanuje Twoją prywatność: działa w sieciach zamkniętych i nie wykonuje żadnych połączeń do zewnętrznych usług.
-
-### Panel kontrolny (Dashboard)
-
-Wykresy w czasie rzeczywistym (po WebSockecie) z Chart.js. Interaktywny zoom, tryb skupienia oraz motywy jasny/ciemny.
-
-Frontend to jednostronicowa aplikacja (SPA) osadzona bezpośrednio w pliku binarnym. Zbudowana w oparciu o Chart.js z customowymi wskaźnikami SVG. Łączy się przez WebSocket, aby aktualizować dane na żywo, a w przypadku dłuższych zakresów czasu korzysta z API historycznego. Funkcje obejmują:
-
-- Interaktywny zoom (automatycznie pauzuje strumień na żywo)
-- Tryb skupienia (Focus mode) do wyświetlania tylko wybranych wykresów
-- Konfigurowalne granice osi Y (limity ręczne lub autodetekcja)
-- Selektory dla konkretnych urządzeń sieciowych, dyskowych i czujników temperatury
-- Przełącznik układu: siatka vs czytelna lista pionowa
-- System alertów (brak synchronizacji czasu, niska entropia, przeciążenie systemu)
-- Nowoczesna estetyka z obsługą motywów jasnego i ciemnego
-
----
+- **Tier 0** — surowe próbki co 1 sekundę
+- **Tier 1** — agregaty 1-minutowe
+- **Tier 2** — agregaty 5-minutowe
 
 ## 💾 Instalacja
 
-Kula została zaprojektowana tak, aby wszystko mieć wbudowane w jednym pliku. Możesz po prostu wgrać ją na serwer i nie martwić się o instalowanie czegokolwiek innego — nie ma żadnych zewnętrznych zależności.
+Kula to jeden plik binarny bez zależności: wgraj go na serwer i uruchom. Paczki są dostępne
+dla architektur **amd64**, **arm64** i **riscv64**.
 
-Poza panelem WWW, Kula oferuje także interaktywny interfejs terminalowy (TUI) do szybkiego podglądu stanu systemu bez.
+Dostępne metody instalacji:
+
+- instalator z przewodnikiem,
+- samodzielny plik binarny (archiwum tar.gz),
+- Docker,
+- paczka `.deb` (Debian / Ubuntu),
+- paczka `.rpm` (RHEL / Fedora / CentOS / Rocky / Alma),
+- AUR (Arch Linux / Manjaro),
+- Snap,
+- kompilacja ze źródeł (wymaga Go).
+
+Aktualne polecenia i sumy kontrolne znajdziesz w
+[README](https://github.com/c0m4r/kula#-installation) oraz w
+[dokumentacji instalacji](https://github.com/c0m4r/kula/blob/main/docs/user/02-installation.md).
+Pliki do pobrania: [Releases](https://github.com/c0m4r/kula/releases).
+
+> Nigdy nie wklejaj bezmyślnie poleceń do terminala. Nawet sprawdzenie sumy kontrolnej nie
+> zastąpi przejrzenia kodu.
+
+## 💻 Użycie
+
+Uruchomienie Kuli:
 
 ```bash
-sh -c "$(curl -fsSL https://raw.githubusercontent.com/c0m4r/kula/refs/heads/main/addons/install.sh)"
+./kula
 ```
 
----
+Panel będzie dostępny pod adresem: http://localhost:27960
+
+Port i adres nasłuchu można zmienić w `config.yaml` lub przez zmienne środowiskowe
+`KULA_LISTEN` i `KULA_PORT`.
+
+Interfejs terminalowy:
+
+```bash
+./kula tui
+```
+
+Wygenerowanie skrótu hasła do opcjonalnego logowania (wynik wklej do `config.yaml` w sekcji
+`web.auth`):
+
+```bash
+./kula hash-password
+```
 
 ## ⚙️ Konfiguracja
 
-Wszystkie ustawienia znajdują się w pliku `config.yaml`. Opis konfiguracji znajdziesz w pliku [config.example.yaml](config.example.yaml).
+Wszystkie ustawienia znajdują się w `config.yaml`. Plik
+[config.example.yaml](https://github.com/c0m4r/kula/blob/main/config.example.yaml) zawiera
+każdą opcję z wartością domyślną, a
+[opis konfiguracji](https://github.com/c0m4r/kula/blob/main/docs/user/04-configuration.md)
+wyjaśnia każdą z nich.
 
----
+## 📚 Dokumentacja
+
+Pełna dokumentacja (w języku angielskim):
+[docs](https://github.com/c0m4r/kula/blob/main/docs/README.md).
 
 ## 🔒 Prywatność
 
-Nie chcę dostać kociej mordy, dlatego Kula serio szanuje Twoją prywatność. Działa offline i nie wykonuje żadnych połączeń z usługami zewnętrznymi.
-
----
+Kula działa w całości na Twojej infrastrukturze. Nie wymaga połączenia z chmurą ani usług
+zewnętrznych, działa w sieciach odizolowanych, nigdy nie wysyła danych na zewnętrzne serwery,
+nie wyświetla reklam i nie wymaga rejestracji.
 
 ## 📖 Licencja
 
-Za darmo to uczciwa cena. Kula jest i pozostanie darmowa.
+[GNU Affero General Public License v3.0](https://github.com/c0m4r/kula/blob/main/LICENSE)
 
-[GNU Affero General Public License v3.0](LICENSE)
+## 🫶 Podziękowania i atrybucje
 
----
-
-## 🫶 Podziękowania i atrybucja
-
-- [Linux®](https://github.com/torvalds/linux) jest zastrzeżonym znakiem towarowym Linusa Torvaldsa.
-- Biblioteka [Chart.js](https://www.chartjs.org/) na licencji MIT.
-- Czcionka [Inter](https://github.com/rsms/inter) autorstwa Rasmusa Anderssona na licencji OFL-1.1.
-- Czcionka [Press Start 2P](https://fonts.google.com/specimen/Press+Start+2P?query=CodeMan38) autorstwa CodeMan38 na licencji OFL-1.1.
+- [Linux®](https://github.com/torvalds/linux) jest zastrzeżonym znakiem towarowym Linusa Torvaldsa w USA i innych krajach.
+- Biblioteka [Chart.js](https://www.chartjs.org/) na licencji [MIT](https://github.com/chartjs/Chart.js/blob/master/LICENSE.md)
+- Czcionka [Inter](https://github.com/rsms/inter) autorstwa Rasmusa Anderssona, na licencji [OFL-1.1](https://openfontlicense.org/)
+- Czcionka [Press Start 2P](https://fonts.google.com/specimen/Press+Start+2P?query=CodeMan38) autorstwa CodeMan38, na licencji [OFL-1.1](https://openfontlicense.org/)
