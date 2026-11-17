@@ -1,3 +1,4 @@
+```mermaid
 flowchart TD
     subgraph Sources["🐧 Data Sources"]
         kernel["Linux Kernel<br/>/proc, /sys, statfs, adjtimex"]
@@ -74,3 +75,4 @@ flowchart TD
     apps -- "polled" --> tuicoll
     tuicoll -- "live data" --> tuiview
     Tiers -. "read-only" .-> tuiview
+```
