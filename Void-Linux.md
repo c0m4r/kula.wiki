@@ -1,7 +1,7 @@
 ```bash
 cd /opt
-wget https://github.com/c0m4r/kula/releases/download/0.22.0/kula-0.22.0-amd64.tar.gz
-echo "5faada3a6a187b7f850c0556cd4e3dc0b6df56ddfb9c9a460b3cccd12e35405d kula-0.22.0-amd64.tar.gz" | sha256sum -c && tar -xvf kula-0.22.0-amd64.tar.gz
+wget https://github.com/c0m4r/kula/releases/download/0.23.0/kula-0.23.0-amd64.tar.gz
+echo "4863ece0d644bc2d1338b5b38cfe521238664e767f3dd9bae364adff93bdcbe2 kula-0.23.0-amd64.tar.gz" | sha256sum -c && tar -xvf kula-0.23.0-amd64.tar.gz
 cd kula
 useradd kula
 cp kula /usr/bin/
